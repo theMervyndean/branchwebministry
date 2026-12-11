@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Branch Web Ministry – In the court of the Lord</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#1A5FD6;--orange:#FF8A3D;--yellow:#FFC93C;--mint:#2EC4A6;--sky:#F4F9FF;--ink:#14213D;--line:#d9e6f7;--soft:#e8f1ff;--muted:#4a5878;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html{scroll-padding-top:70px}
+body{margin:0;background:var(--sky);color:var(--ink);font:400 17px/1.65 "Nunito Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.15;margin:0}
+a{color:var(--blue)}
+:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--sky);border-bottom:1px solid var(--line);padding:10px 16px;display:flex;justify-content:space-between;align-items:center}
+.brand{font:700 18px Fraunces,serif;text-decoration:none;color:var(--ink)}.brand small{display:block;font:400 12px "Nunito Sans";color:var(--muted)}
+#mb{width:46px;height:46px;border-radius:12px;border:1px solid var(--line);background:#fff;cursor:pointer;display:flex;flex-direction:column;justify-content:center;gap:5px;padding:0 11px}
+#mb i{display:block;height:3px;background:var(--ink);border-radius:2px;transition:transform .2s,opacity .2s}
+#mb[aria-expanded="true"] i:nth-child(1){transform:translateY(8px) rotate(45deg)}
+#mb[aria-expanded="true"] i:nth-child(2){opacity:0}
+#mb[aria-expanded="true"] i:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+#menu{display:none;position:fixed;inset:0;top:calc(66px + env(safe-area-inset-top,0px));background:var(--sky);z-index:9;padding:18px;overflow-y:auto}
+#menu.open{display:block}
+#menu a{display:block;padding:15px 16px;border-radius:12px;font:700 20px Fraunces,serif;color:var(--ink);text-decoration:none}
+#menu a[aria-current="page"]{background:var(--soft)}
+#menu .btn{margin:6px 0;font:700 17px "Nunito Sans"}
+.wrap{max-width:900px;margin:0 auto;padding:0 18px}
+.page{display:none;padding:30px 0 50px}.page.on{display:block;animation:pageIn .4s ease backwards}
+.hero{position:relative;overflow:hidden;text-align:center;padding:40px 18px 36px}
+.sun{position:absolute;left:50%;top:56px;width:240px;height:240px;margin-left:-120px;border-radius:50%;background:var(--yellow);box-shadow:0 0 0 24px rgba(255,201,60,.25),0 0 0 52px rgba(255,201,60,.12);animation:rise 2.4s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{transform:translateY(150px);opacity:.2}to{transform:none;opacity:1}}
+.hero h1{position:relative;font-size:clamp(32px,8vw,50px);max-width:13em;margin:62px auto 12px}
+.hero p{position:relative;max-width:30em;margin:0 auto 20px;font-size:18px}
+h2{font-size:clamp(26px,6vw,36px);margin-bottom:8px}
+.lead{color:var(--muted);margin:0 0 20px;max-width:36em}
+.btn{display:block;padding:15px 20px;border-radius:14px;font-weight:700;font-size:17px;text-decoration:none;text-align:center;border:0;cursor:pointer;transition:transform .15s}
+.btn:active{transform:scale(.97)}
+.b1{background:var(--orange);color:#14213D}.b2{background:#1A5FD6;color:#fff}.b3{background:var(--mint);color:#14213D}
+.paths{display:grid;gap:14px;max-width:900px;margin:0 auto;padding:0 18px}
+.path{border-radius:20px;padding:22px;text-decoration:none;color:#14213D;display:block}
+.path h3{font-size:24px;margin-bottom:6px}.path p{margin:0 0 14px;font-size:16px}
+.path .btn{display:inline-block}
+.p1{background:#FFE3CC}.p2{background:#D9F4EE}
+@media(min-width:680px){.paths,.grid{grid-template-columns:1fr 1fr}}
+.grid{display:grid;gap:14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.card h3{font-size:19px}.card p{margin:0;font-size:15px;color:var(--muted)}
+.card .btn{margin-top:4px;padding:12px 16px;font-size:16px}
+.who{font-weight:700;font-size:14px;color:var(--blue)}
+.tag{align-self:flex-start;background:var(--soft);border-radius:8px;padding:2px 10px;font-size:13px;font-weight:700}
+.stage{text-decoration:none;color:#14213D;border-radius:18px;padding:20px;display:block}
+.stage h3{font-size:22px;margin-bottom:4px}.stage p{margin:0;font-size:15px}
+.back{display:inline-block;margin-bottom:16px;font-weight:700;text-decoration:none}
+.more{margin:18px auto 0;max-width:260px}
+.pray{background:#FFF3D6;border-left:8px solid var(--orange);border-radius:18px;padding:22px;margin-top:28px;color:#14213D}
+.pray h3{margin-bottom:8px}.pray p{font-style:italic;margin:0 0 14px}
+.soon{background:var(--soft);border-radius:16px;padding:20px}.soon p{margin:0 0 10px}
+.sec{margin-top:34px}.sec h2{font-size:clamp(24px,5.5vw,32px)}.sec p{margin:0 0 12px;max-width:36em}
+.steps{display:grid;gap:12px;margin-top:14px}
+.step{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px}
+.step b{flex:none;width:36px;height:36px;border-radius:50%;background:var(--yellow);display:flex;align-items:center;justify-content:center;font-family:Fraunces,serif}
+.step h3{font-size:18px;margin-bottom:2px}.step p{margin:0;font-size:15px;color:var(--muted)}
+.facts{background:#fff;border:1px solid var(--line);border-radius:16px;padding:6px 16px}
+.facts div{padding:10px 0;border-bottom:1px solid var(--line)}.facts div:last-child{border:0}.facts span{display:block;font-size:13px;font-weight:700;color:var(--blue)}
+@media(min-width:680px){.steps{grid-template-columns:repeat(3,1fr)}}
+.bio{border-top:1px solid var(--line);padding-top:8px}.bio summary{cursor:pointer;font-weight:700;color:var(--blue)}.bio p{margin:8px 0 0;font-size:15px}
+.btns2{display:grid;gap:10px;margin-top:22px}
+.ab{max-width:88%;padding:12px 14px;border-radius:16px;margin:10px 0;white-space:pre-wrap}.ab.me{background:var(--blue);color:#fff;margin-left:auto}.ab.ai{background:#fff;border:1px solid var(--line)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.achip{font:600 15px "Nunito Sans",sans-serif;padding:9px 14px;border-radius:99px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+.arow{display:flex;gap:8px;position:sticky;bottom:0;background:var(--sky);padding:10px 0}.arow input{margin:0}.arow .btn{width:auto}#alog .btn{margin:6px 0;display:inline-block}
+#p-qa .wrap,#p-about .wrap,#p-privacy .wrap,#p-guidelines .wrap,#p-mentor .wrap{max-width:760px}
+@media(min-width:900px){#p-home .wrap{display:grid;grid-template-columns:1fr 1fr;gap:6px 56px;align-items:start}#p-home .sec:has(.steps){grid-column:1/-1}.hero h1{font-size:clamp(40px,5vw,62px);max-width:15em}.hero p{font-size:20px}.page{padding:44px 0 80px}.card h3{font-size:20px}}
+@media(min-width:1400px){body{font-size:18px}.wrap,.paths{max-width:1240px}.grid{grid-template-columns:repeat(4,1fr)}}
+html{-webkit-text-size-adjust:100%}[tabindex="-1"]:focus{outline:none}
+#dnav{display:none}
+@media(min-width:900px){.grid{grid-template-columns:repeat(3,1fr)}.hero{padding:70px 18px 60px}.wrap,.paths{max-width:1100px}}
+@media(min-width:1100px){#dnav{display:flex;gap:2px;flex:1;justify-content:center}#dnav a{padding:8px 12px;border-radius:99px;font-weight:700;font-size:15px;text-decoration:none;color:var(--ink);white-space:nowrap}#dnav a:hover,#dnav a[aria-current="page"]{background:var(--soft)}#mb{display:none}header{padding:10px 32px}}
+.hr{display:flex;align-items:center;gap:8px}
+#sbtn{width:46px;height:46px;border-radius:12px;border:1px solid var(--line);background:#fff;display:flex;align-items:center;justify-content:center}
+#q{font-size:18px;padding:14px 16px;margin:0 0 18px}
+#qres h3{font-size:20px;margin:6px 0 10px}
+footer a{font-weight:700}.legal h3{font-size:20px;margin:22px 0 6px}.legal p,.legal li{margin:0 0 10px;max-width:38em}.legal ul{padding-left:20px;margin:0 0 10px}
+#sh{position:fixed;inset:0;background:rgba(20,33,61,.5);z-index:20;display:flex;align-items:flex-end;justify-content:center}
+#sh[hidden]{display:none}
+.shb{background:var(--sky);width:100%;max-width:520px;border-radius:20px 20px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom,0px));animation:pageIn .25s ease backwards}
+.shb h3{margin-bottom:12px}.shb .btn{margin-bottom:10px;width:100%}.shb .shx{width:100%}
+#shmsg{font-size:14px;color:var(--muted);min-height:20px;margin:0 0 10px;word-break:break-all}
+main a:not(.btn):not(.path):not(.stage){text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px;font-weight:700}
+main a:not(.btn):not(.path):not(.stage):hover{color:#B8470A}
+a[target="_blank"]::after{content:" ↗";font-size:.85em}
+a.back{display:inline-flex;align-items:center;gap:6px;background:var(--soft);padding:8px 14px;border-radius:99px;text-decoration:none!important;color:var(--ink)}
+.hl{display:flex;align-items:center;gap:10px}
+#bkb{width:42px;height:42px;flex:none;border-radius:12px;border:1px solid var(--line);background:#fff;font-size:22px;line-height:1;cursor:pointer;color:var(--ink)}
+#bkb[hidden]{display:none}
+#bkb:active{transform:scale(.94)}
+.qa{background:#fff;border:1px solid var(--line);border-radius:14px;padding:4px 16px;margin-bottom:10px}
+.qa summary{cursor:pointer;font:700 18px Fraunces,Georgia,serif;padding:12px 0;list-style:none}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary:after{content:"+";float:right;color:var(--orange);font-size:24px;line-height:1}
+.qa[open] summary:after{content:"–"}
+.qa p{margin:0 0 14px}.qa[open] p{animation:pageIn .3s ease backwards}
+@keyframes pageIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes menuIn{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:none}}
+@keyframes linkIn{from{opacity:0;transform:translateX(-16px)}to{opacity:1;transform:none}}
+@keyframes cardIn{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(255,138,61,.5)}50%{box-shadow:0 0 0 10px rgba(255,138,61,0)}}
+#menu.open{animation:menuIn .25s ease backwards}
+#menu.open a{animation:linkIn .35s ease backwards}
+#menu.open a:nth-child(2){animation-delay:.04s}#menu.open a:nth-child(3){animation-delay:.08s}#menu.open a:nth-child(4){animation-delay:.12s}#menu.open a:nth-child(5){animation-delay:.16s}#menu.open a:nth-child(6){animation-delay:.2s}#menu.open a:nth-child(7){animation-delay:.24s}#menu.open a:nth-child(8){animation-delay:.28s}#menu.open a:nth-child(9){animation-delay:.32s}
+.grid>*,.paths>*{animation:cardIn .45s ease backwards}
+.grid>*:nth-child(2){animation-delay:.06s}.grid>*:nth-child(3){animation-delay:.12s}.grid>*:nth-child(4){animation-delay:.18s}.grid>*:nth-child(5){animation-delay:.24s}.grid>*:nth-child(6){animation-delay:.3s}
+.card,.stage,.path{transition:transform .2s,box-shadow .2s}
+.card:hover,.stage:hover,.path:hover{transform:translateY(-3px);box-shadow:0 10px 22px rgba(20,33,61,.12)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 6px 14px rgba(20,33,61,.18)}
+.b1{animation:glow 2.6s ease-in-out infinite}
+.save:active,.ndel:active,.pills button:active{transform:scale(.96)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.save,.ndel,.shr,.shx{border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 14px;font:600 15px "Nunito Sans",sans-serif;cursor:pointer;color:var(--ink)}
+.card label{display:block}input,select,textarea{width:100%;padding:11px 12px;margin:4px 0 12px;border:1px solid var(--line);border-radius:12px;font:16px "Nunito Sans",sans-serif;background:#fff;color:var(--ink)}input[type=checkbox]{width:auto;margin:0 6px 0 0}
+footer{border-top:1px solid var(--line);padding:26px 18px;text-align:center;color:var(--muted);font-size:14px}
+@media(prefers-reduced-motion:reduce){.sun{animation:none}.btn,#mb i{transition:none}}
+</style>
+</head>
+<body>
+<header>
+<div class="hl"><button id="bkb" aria-label="Go back" hidden>←</button><a class="brand" href="#home">Branch Web Ministry<small>In the court of the Lord</small></a></div>
+<nav id="dnav" aria-label="Main"></nav><div class="hr"><a id="sbtn" href="#search" aria-label="Search"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#14213D" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></a><button id="mb" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><i></i><i></i><i></i></button></div>
+</header>
+<nav id="menu" aria-label="Main"></nav>
+
+<main>
+<div class="page" id="p-home">
+<div class="hero"><div class="sun" aria-hidden="true"></div>
+<h1>Questions about God? You’re welcome here.</h1>
+<p>No pressure and no jargon. Choose where you are today.</p></div>
+<div class="paths">
+<a class="path p1" href="#new"><h3>I’m new here</h3><p>Not sure about God, or ready to give your life to Christ.</p><span class="btn b1">Start here</span></a>
+<a class="path p2" href="#grow"><h3>I’m a believer</h3><p>Grow in prayer, the Word, the Spirit, and your purpose.</p><span class="btn b3">Grow in faith</span></a>
+</div>
+<div class="wrap">
+<div class="sec"><h2>My Journey</h2><p>A private space to keep notes, follow a Bible reading plan, and save messages. No account is needed yet, and account sign-in is coming soon.</p><a class="btn b3" style="display:inline-block" href="#journey">Open My Journey</a></div>
+<div class="sec"><h2>Who we are</h2><p>Branch Web Ministry is an online evangelical ministry that began on November 27, 2026. We help people know Jesus Christ, mentor them, and connect them to messages from ministers around the world and to books that help them grow.</p><a class="btn b2" style="display:inline-block" href="#about">Read our story</a></div>
+<div class="sec"><h2>Our purpose</h2><p>To carry the mantle of Jesus: to reach the far ends of the earth and let Christ be known.</p></div>
+<div class="sec"><h2>Share the good news</h2><p>Know someone who is searching? Send them this page.</p><button class="btn b1" id="shsite" style="display:inline-block">Share this ministry</button></div>
+<div class="sec"><h2>How we work</h2><div class="steps">
+<div class="step"><b>1</b><div><h3>Watch and ask</h3><p>Watch messages from global ministers on salvation and faith.</p></div></div>
+<div class="step"><b>2</b><div><h3>Be mentored</h3><p>Get guidance as you give your life to Christ and take your first steps.</p></div></div>
+<div class="step"><b>3</b><div><h3>Keep growing</h3><p>Follow the growth topics and read books matched to where you are.</p></div></div>
+</div></div>
+<div class="sec"><h2>Where we are</h2><p>We are online only, so we can reach you wherever you are. Contact details are coming soon.</p></div>
+</div>
+</div>
+
+<div class="page" id="p-start"><div class="wrap">
+<h2>Start here</h2>
+<p class="lead">Messages from ministers in Nigeria, Kenya, and the USA on what it means to be saved. Each one opens on YouTube.</p>
+<div class="grid" id="salv"></div>
+<button class="btn b2 more" id="smore">See more messages</button>
+<div class="pray"><h3>Ready to give your life to Christ?</h3>
+<p>“Lord Jesus, I believe You died for me and rose again. I turn from my sins and I receive You as my Lord and Savior. Make me new. Thank You for saving me. Amen.”</p>
+<a class="btn b1" href="#mentor">I prayed this prayer</a></div>
+</div></div>
+
+<div class="page" id="p-grow"><div class="wrap" id="growbody"></div></div>
+
+<div class="page" id="p-books"><div class="wrap">
+<h2>Books to read</h2>
+<p class="lead">Matched to where you are on the journey. Official read, buy, and download links are being added.</p>
+<div class="grid" id="bk"></div>
+</div></div>
+
+<div class="page" id="p-mentor"><div class="wrap">
+<h2>Talk to a mentor</h2>
+<div class="soon"><p>Mentor chat is being set up. Soon you will be able to message a real person here, whether you just prayed to receive Christ or have a hard question.</p>
+<p>If you are in danger or thinking of harming yourself, please contact your local emergency number or a crisis line right now.</p></div>
+</div></div>
+
+<div class="page" id="p-qa"><div class="wrap">
+<h2>Questions and answers</h2>
+<p class="lead">Honest questions are welcome here. Tap a question to read the answer. Each answer points you to Scripture.</p>
+<details class="qa"><summary>Is God real?</summary><p>Many people find God in creation and in their own conscience, which seem to point to Someone behind it all (Psalm 19:1, Romans 1:20). God also promises that anyone who sincerely looks for Him will find Him (Jeremiah 29:13). It is okay to ask honest questions, and a mentor is happy to talk them through with you.</p></details>
+<details class="qa"><summary>Who is Jesus, and why did He die?</summary><p>Jesus is the Son of God who came to earth to save us. He died for our sins and rose again, so that we could be forgiven and have new life (John 3:16, Romans 5:8, 1 Corinthians 15:3-4). <a href="#new-jesus">Watch messages about who Jesus is</a>.</p></details>
+<details class="qa"><summary>How do I give my life to Christ?</summary><p>You believe that Jesus died and rose for you, turn from your sins, and tell Him He is your Lord and Savior (Romans 10:9-10, John 1:12). A simple prayer from the heart is enough. <a href="#new-christ">Pray the prayer here</a>.</p></details>
+<details class="qa"><summary>I prayed that prayer. What now?</summary><p>The Bible says anyone in Christ is a new creation (2 Corinthians 5:17). Your next steps: tell a mentor or a believer you trust, read the Gospel of John, pray every day, be baptized (Matthew 28:19), and join other believers (Hebrews 10:25). <a href="#grow">Start with Stage 1 in Grow in faith</a>, or <a href="#mentor">talk to a mentor</a>.</p></details>
+<details class="qa"><summary>How do I pray?</summary><p>Talk to God honestly, like speaking to a loving father. Jesus gave us a pattern in Matthew 6:9-13, and Philippians 4:6-7 invites us to bring every worry to Him with thanks. You do not need special words.</p></details>
+<details class="qa"><summary>Why do I still sin and feel guilty?</summary><p>Becoming a Christian does not make us perfect overnight. When we confess our sins, God forgives and cleans us (1 John 1:9), and there is no condemnation for those who are in Christ (Romans 8:1). We grow by walking with the Holy Spirit (Galatians 5:16).</p></details>
+<details class="qa"><summary>How do I start reading the Bible?</summary><p>Start with the Gospel of John, then the Psalms, and read a little each day. God’s Word is like a lamp for our path (Psalm 119:105). Our 7-day plan in <a href="#journey">My Journey</a> is a good place to begin.</p></details>
+<details class="qa"><summary>Why does God allow suffering?</summary><p>This is one of the hardest questions, and the Bible does not hide the pain. It tells us that God is close to the brokenhearted (Psalm 34:18), that Jesus understands suffering (John 16:33), and that He is at work even in hard things (Romans 8:28). If you are hurting, please <a href="#mentor">talk to a mentor</a>. If you are in danger or thinking of harming yourself, contact your local emergency number or a crisis line right now.</p></details>
+<div class="soon" style="margin-top:22px"><p style="margin:0 0 10px"><b>Have another question?</b> A real person is ready to listen.</p><a class="btn b3" href="#mentor">Ask a mentor</a></div>
+</div></div>
+
+<div class="page" id="p-privacy"><div class="wrap legal">
+<h2>Privacy notice</h2>
+<p class="lead">Last updated: November 29, 2026. This is a plain-language notice, not legal advice.</p>
+<h3>What we collect today</h3><p>Nothing about you is sent to us. What you put in My Journey (your name or nickname, notes, Bible plan ticks, and saved messages) stays on your own device. You can erase it at any time with the Erase my data button.</p>
+<h3>Links to other sites</h3><p>Messages open on YouTube, and some links go to Bible sites, bookshops, or ministry pages. A ↗ arrow marks a link that leaves this site. Those sites have their own privacy rules.</p>
+<h3>When you talk to a mentor</h3><p>When the mentor form opens, we will ask only for what we need: a name or nickname, how to reach you, what you need, and whether you are 18 or older. Only our mentors will see it. We will not sell it or share it, and you can ask us to delete it.</p>
+<h3>Your faith is private</h3><p>We will never publish what you share with us, including questions, prayer requests, or testimonies, without your clear permission.</p>
+<h3>Young people</h3><p>Private mentor chats are for people 18 and over. If a child contacts us, a second mentor will be involved, and mentors will not chat with a child privately.</p>
+<h3>Hosting</h3><p>Our hosting service may keep basic technical records, such as the time a page was visited.</p>
+<h3>Questions</h3><p>Our contact details are coming soon.</p>
+</div></div>
+
+<div class="page" id="p-guidelines"><div class="wrap legal">
+<h2>Community and safety guidelines</h2>
+<p class="lead">Everyone who visits or talks with Branch Web Ministry deserves to feel safe, respected, and welcome.</p>
+<h3>For everyone</h3>
+<ul><li>Be kind. Honest questions and doubts are welcome, and no one will be shamed.</li><li>Do not argue, insult, or threaten anyone.</li><li>Do not share private contact details, photos, or personal information about yourself or others.</li><li>Do not ask for money, sell things, or send spam.</li></ul>
+<h3>What our mentors will always do</h3>
+<ul><li>Listen first and point you to Scripture, without pressure.</li><li>Keep what you share private.</li><li>Involve a second mentor when a child is involved.</li></ul>
+<h3>What our mentors will never do</h3>
+<ul><li>Ask you for money.</li><li>Ask you to keep secrets, or to meet them alone.</li><li>Force you to make a decision.</li></ul>
+<h3>If something feels wrong</h3><p>Tell a mentor straight away. We take every concern seriously and may remove any content that breaks these guidelines.</p>
+<h3>If you are in danger</h3><p>If you or someone you know is in danger or thinking of self-harm, contact your local emergency number or a crisis line right now. Then please <a href="#mentor">talk to a mentor</a>.</p>
+</div></div>
+
+<div class="page" id="p-search"><div class="wrap">
+<h2>Search</h2>
+<input id="q" type="search" placeholder="Search messages, books, and questions" aria-label="Search messages, books, and questions" autocomplete="off">
+<div id="qres"></div>
+</div></div>
+
+<div class="page" id="p-ask"><div class="wrap" style="max-width:760px">
+<h2>Ask a question</h2>
+<div class="soon"><p style="margin:0"><b>You are chatting with an AI.</b> A real mentor is always available. Please do not share names or phone numbers here.</p></div>
+<div id="alog" aria-live="polite"></div>
+<div class="chips"><button class="achip">Is God real?</button><button class="achip">Who is Jesus?</button><button class="achip">How do I pray?</button><button class="achip">I feel lost</button><button class="achip">I want to give my life to Christ</button></div>
+<div class="arow"><input id="ain" maxlength="500" placeholder="Type your question" aria-label="Your question" autocomplete="off"><button class="btn b1" id="asend">Send</button></div>
+</div></div>
+
+<div class="page" id="p-new"><div class="wrap" id="nbody"></div></div>
+
+<div class="page" id="p-journey"><div class="wrap" id="jbody"></div></div>
+
+<div class="page" id="p-about"><div class="wrap">
+<h2>About Branch Web Ministry</h2>
+<div class="facts"><div><span>Started</span>November 27, 2026</div><div><span>Led by</span>Mervyndean Hilary, founder and sole proprietor</div><div><span>Where</span>Online only</div></div>
+<div class="sec"><h2>Why we started</h2>
+<p>I looked at the world around me and saw how digital it has become. More and more people live on their devices. I wondered how I could help people know about Jesus Christ and His purpose for us.</p>
+<p>If I bring Jesus to people through a website, mentor them, and connect them to messages from ministers around the world and to good books, then they will grow. That is how I can do my part for God.</p>
+<p>There are places I cannot go, but this website can get there when it is shared.</p></div>
+<div class="sec"><h2>Our purpose</h2><p>To carry the same mantle as Jesus: to reach the far ends of the earth and let Christ be known.</p></div>
+<div class="sec"><h2>Our team</h2><p>Branch Web Ministry is just beginning. As God increases this work, more people will join us.</p></div>
+<div class="sec"><h2>What we believe</h2><p>We believe Jesus Christ is the Savior of the world. Anyone who is in Christ becomes a new creation: the old is gone and all things are made new.</p><p>God has a purpose for every person, and He calls us to carry the gospel to the ends of the earth. We believe new believers should be mentored and helped to grow in Christ.</p><div class="pray" style="margin-top:0"><p style="margin:0 0 6px">“If any man be in Christ, he is a new creation. Old things are passed away, and all are new.”</p><b>2 Corinthians 5:17</b></div></div>
+<div class="sec"><h2>Contact</h2><div class="soon"><p style="margin:0">Contact details are coming soon.</p></div></div>
+</div></div>
+</main>
+
+<footer><p>Messages play on YouTube and reflect each speaker’s own views. Branch Web Ministry shares them to point you to Jesus.</p>
+<p><a href="#privacy">Privacy notice</a> · <a href="#guidelines">Community and safety guidelines</a></p></footer>
+
+<script>
+const PAGES=[["home","Home"],["start","Start here"],["grow","Grow in faith"],["qa","Questions"],["ask","Ask AI"],["books","Books"],["mentor","Talk to a mentor"],["journey","My Journey"],["about","About"]];
+const S=[
+["n_c1uIcH21Q","E.A. Adeboye","After This Message You Will Know The Real Meaning Of Salvation","Genuine repentance, turning away from sin, and receiving a brand-new nature in Christ."],
+["OLu6fsLDudI","W.F. Kumuyi","Full Salvation by Grace through Faith for Glory","Confessing Jesus as Lord and believing in His resurrection to transform every area of life."],
+["6qezzu9owjs","David Oyedepo","What Jesus Himself Teaches About Salvation","Salvation by grace through faith and rescue from darkness into everlasting life."],
+["LvLajdHL3ck","Chris Oyakhilome","What Does It Mean to Be Born Again?","Being born again means receiving God’s life and nature into your spirit."],
+["OCdKCmdjYsY","Wilfred Lai","Bringing Back Hope","A compassionate call to receive free salvation and surrender your heart to Jesus."],
+["Rainhow7rO0","Allan Kiuna","The Blood of Jesus: Eternal Redemption","Being made right with God by faith through the blood of Jesus, not through rituals."],
+["4B0d8fLvcjM","Ambrose Nyangao","The Love of God","God’s unconditional grace and how Jesus brings salvation into a person’s life."],
+["MP2iRxXdA48","Billy Graham","What Does It Mean to Be Born Again?","Why religion alone cannot save, and how new birth opens your eyes to God’s Kingdom."],
+["2IYmodFKDaM","Greg Laurie","Salvation Message","Filling the spiritual void through repentance, forgiveness, and a simple prayer of faith."],
+["q5Aa_maPQFA","Paul Washer","The Preeminent Message of Salvation","The holiness of God, the cross of Christ, and trusting only in Jesus’ finished work."]];
+const T=[
+["Assurance of salvation and new identity in Christ",1],["Water baptism and public declaration of faith",1],["How to study and meditate on the Bible",1],["Foundations of prayer",1],
+["The person and ministry of the Holy Spirit",2],["Holiness, sanctification and overcoming temptation",2],["Walking by faith, not by sight",2],["Fasting and consecration",2],
+["Discovering purpose and divine direction",3],["Spiritual warfare and authority of the believer",3],["Godly relationships, courtship and marriage",3],["Biblical stewardship and Kingdom generosity",3],["Soul winning and evangelism",3]];
+const ST=[["Stage 1: Spiritual foundations","Know you are saved, get baptized, read the Bible, and learn to pray.","#FFE3CC"],["Stage 2: Walking in the Spirit","The Holy Spirit, holiness, faith, and fasting.","#D9F4EE"],["Stage 3: Kingdom living and purpose","Purpose, spiritual warfare, relationships, stewardship, and sharing the gospel.","#FFF3D6"]];
+const M=[
+[0,"-4bShCqHNnk","Joshua Selman","Discover Your Identity in Christ"],[0,"5eqW_h9hTVY","Chris Oyakhilome","The Spiritual Reality of Being Born Again"],[0,"A6Ek825Z0hA","Joshua Selman","The Assurance of Your Salvation"],
+[1,"e679D5R_0qs","Chris Oyakhilome","Declare Your Faith Through Water Baptism"],[1,"ZBgzjGvV2GU","Chris Oyakhilome","The Mystery Behind Baptism"],
+[2,"it5-g1jXOeM","David Oyedepo","How to Study the Bible"],[2,"zSnOw5rEiEM","David Oyedepo","The Power of Meditation"],
+[3,"_ls-pJKKRBs","Wilfred Lai","The Power of Fervent Prayer"],[3,"fjIP1JTRj7o","E.A. Adeboye","3 Hours of Prayer"],
+[4,"ZyJl_Dyelic","Joshua Selman","The Mystery of Fellowship With the Holy Spirit"],[4,"IUk471lV5lY","Wilfred Lai","Praying in the Spirit"],[4,"GpaU0SdJEmM","Chris Oyakhilome","The Baptism of the Holy Spirit"],
+[5,"B-948w-gnnE","W.F. Kumuyi","Holiness and Sanctification Through Christ"],[5,"WXyPlYDB0xo","W.F. Kumuyi","Real Sanctification"],
+[6,"IFJs7NJTQ-E","Allan Kiuna","Faith That Gets Results"],[6,"VfcNDmtj6co","Allan Kiuna","The Attitude of Faith"],[6,"7RvEf7cPrzc","David Oyedepo Jnr","Walking by Faith (Part 1)"],
+[7,"CN8zGxb0WyI","Paul Enenche","What Happens When You Fast the Right Way"],[7,"AV2VqDi968I","Paul Enenche","The Purpose and Power of Fasting and Prayer"],
+[8,"jqSKz2JBWVA","Myles Munroe","How to Discover Your Purpose and Destiny"],[8,"o3CclzMFrP0","Myles Munroe","Understanding the Purpose for Your Life"],
+[9,"m1jwceNGA-Y","D.K. Olukoya","70 Rules of Spiritual Warfare"],[9,"xjGlEDnfTho","D.K. Olukoya","Spiritual Warfare"],
+[10,"qjzRUdT_QyA","Kingsley Okonkwo","What Every Single Should Know About Relationships"],[10,"Nni2Q8slBxU","Mildred Kingsley-Okonkwo","How God Uses Marriage to Develop You"],
+[11,"ix9d946Bqrg","Poju Oyemade","Faith and Finance: Divine Providence"],[11,"fwGn_gklqes","Poju Oyemade","The Operations of the Kingdom of God"],
+[12,"dlK36W1OViQ","Reinhard Bonnke","Power Evangelism (Part 1)"],[12,"Kpm3CRLqqkA","Reinhard Bonnke","Secrets of My Soul Winning Anointing"]];
+const B=[
+["Now That You Are Born Again","Chris Oyakhilome","Stage 1","A step-by-step handbook on eternal life, righteousness, water baptism, and overcoming early trials."],
+["The Normal Christian Life","Watchman Nee","Stage 1","Romans 5–8 explained: live by Christ’s finished work, not by human struggle."],
+["The Force of Faith","David Oyedepo","Stage 2","How to build strong, Word-based faith that overcomes obstacles."],
+["Good Morning, Holy Spirit","Benny Hinn","Stage 2","Growing a daily, personal friendship with the Holy Spirit."],
+["Prayer Rain","D.K. Olukoya","Stages 2 and 3","A manual of scriptural prayer points for breakthrough and spiritual vigilance."],
+["In Pursuit of Purpose","Myles Munroe","Stage 3","Discover why God created you and how to use your potential."],
+["Who Should I Marry?","Kingsley Okonkwo","Stage 3","Biblical advice for singles on courtship, character, and readiness for marriage."],
+["Desiring God","John Piper","Stages 2 and 3","Finding your deepest joy in glorifying God above all else."],
+["Why Jesus?","Nicky Gumbel","For new visitors","A short, friendly booklet on who Jesus is and why He matters today.","https://shop.alpha.org/why-jesus-booklet"],
+["Is There More to Life Than This?","Nicky Gumbel","For new visitors","A short booklet for anyone who feels something is missing in life."],
+["Hope for the Troubled Heart","Billy Graham","For new visitors","Comfort and hope for people facing pain, loss, and hard times."]];
+
+const $=id=>document.getElementById(id);
+const LS={get(k,d){try{const v=localStorage.getItem("bwm-"+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem("bwm-"+k,JSON.stringify(v))}catch(e){}}};
+const BIO={
+"E.A. Adeboye":["Pastor · Redeemed Christian Church of God (RCCG), Nigeria","He gave his life to Christ in 1973 and was ordained a pastor in 1977. He has been General Overseer of RCCG since 1981 and is known for teaching, preaching, and prayer. RCCG has parishes in countries around the world. He ministers at the church’s major gatherings, such as the Holy Ghost Congress, and writes the Open Heavens daily devotional.",[["Pastor’s site","https://eaadeboye.com"],["Church site","https://www.rccg.org"],["Watch live","https://rccgworld.org/rccg/"]]],
+"W.F. Kumuyi":["Pastor · Deeper Christian Life Ministry, Nigeria","In 1973, while a mathematics lecturer at the University of Lagos, he started a Bible study group of 15 people. It became Deeper Life Bible Church in 1982, headquartered in Gbagada, Lagos. He is known for teaching holiness, leads a weekly Monday Bible study, and holds global gospel crusades.",[["Pastor’s page","https://dclm.org/about/w-f-kumuyi/"],["Church site","https://dclm.org/about/"]]],
+"David Oyedepo":["Bishop · Living Faith Church Worldwide (Winners’ Chapel), Nigeria","He is Founder and President of Living Faith Church Worldwide, also called Winners’ Chapel International. Its headquarters, Faith Tabernacle, is in Ota, Ogun State. He is a preacher and author known for teaching on faith and dominion, and he also leads the Word of Faith Bible Institute and the World Mission Agency.",[["Church site","https://www.faithtabernacle.org.ng/about"]]],
+"Chris Oyakhilome":["Pastor · Christ Embassy (LoveWorld), Nigeria","His ministry began with a campus fellowship, Youth for Christ, at university. He founded Christ Embassy in 1987, headquartered in Lagos, which runs several TV channels including LoveWorld TV. He writes the Rhapsody of Realities daily devotional, and the church holds a monthly Global Communion Service.",[["Church site","http://www.christembassy.org/"]]],
+"Wilfred Lai":["Pastor · Jesus Celebration Centre (JCC), Mombasa, Kenya","He was called into ministry in 1982 and is founder and lead pastor of JCC and General Overseer of JCC churches worldwide. JCC was founded in 1991 to be a lighthouse to Africa. The ministry includes JCC TV, a School of Ministry, and the Wilfred Lai Foundation, which brings hope to the less fortunate, with churches across Kenya and East Africa.",[["Pastor’s page","https://jccmombasa.org/Senior_Pastor.php"],["Ministry site","http://www.wilfredlaiministries.org"]]],
+"Allan Kiuna":["The late Bishop · Jubilee Christian Church (JCC), Kenya","He received a divine calling and, with his wife Rev. Kathy Kiuna, founded Jubilee Christian Church in January 1999. It grew from a small congregation into branches in Nairobi, Mombasa, Nakuru, Kisumu, South Africa, Uganda, and Texas. He went to be with the Lord on July 9, 2024, and his messages continue to be shared.",[]],
+"Ambrose Nyangao":["Rev. · Parklands Baptist Church, Nairobi, Kenya","He has been Senior Pastor since 1992, after nearly ten years as Associate Pastor, and is known for teaching God’s Word and writing. He is the author of the book Taking the City. The church began in 1967 with 45 members, is committed to the Great Commission through evangelism, discipleship, and missions, and has grown to more than 10,000 congregants.",[["Church site","https://parklandsbaptist.org"],["Instagram","https://www.instagram.com/parkiebaptist/"],["Facebook","https://www.facebook.com/parkiebaptist"]]],
+"Billy Graham":["The late Rev. · Billy Graham Evangelistic Association (BGEA), USA","He founded the Billy Graham Evangelistic Association in 1950, the same year he began the weekly Hour of Decision radio program. He preached the gospel in large crusades around the world, and BGEA continues his work under the leadership of Franklin Graham, with headquarters in Charlotte, North Carolina.",[["Biography","https://billygraham.org/about/biographies/"],["BGEA site","https://billygraham.org"]]],
+"Greg Laurie":["Pastor · Harvest Christian Fellowship, California, USA","He came to faith during the Jesus Movement and began pastoral ministry at nineteen by leading a Bible study of thirty people. That grew into Harvest Christian Fellowship, with campuses in California and Hawaii. He founded the Harvest Crusades in 1990, speaks on the radio program A New Beginning and the TV program Harvest: Greg Laurie, and has written more than 70 books.",[["About Greg","https://harvest.org/about-greg/"],["Church site","https://harvest.org"]]],
+"Paul Washer":["Missionary and preacher · HeartCry Missionary Society, USA","He became a believer while studying at the University of Texas, then served as a missionary in Peru for ten years. In 1988 he founded HeartCry Missionary Society to support native missionaries in reaching their own peoples. HeartCry now supports missionaries across Africa, Asia, Europe, the Middle East, and Latin America, and he serves as its Executive Director.",[["HeartCry history","https://heartcrymissionary.com/about/who-we-are/history-of-heartcry"],["Ministry site","https://heartcrymissionary.com"]]],
+"Joshua Selman":["Apostle · Eternity Network International (Koinonia Global), Nigeria","He is a Nigerian preacher and teacher, and the founder and senior pastor of Eternity Network International, also known as Koinonia Global. He began the ministry in 2011. It is known for its focus on spiritual growth, revival, and the power of the Holy Spirit. Its Koinonia gatherings bring people together to worship, pray, and learn the Word, with centers in Abuja and Zaria.",[["Koinonia Global","https://rv12.koinoniaglobal.org/"]]],
+"Paul Enenche":["Dr. · Dunamis International Gospel Centre, Abuja, Nigeria","He is a trained medical doctor who was called into full-time ministry. With his wife, Dr. Becky Enenche, he founded Dunamis International Gospel Centre in Abuja on November 10, 1996, and serves as its senior pastor. The ministry aims at restoring human destiny and dignity through the ministry of the Word and the demonstration of power. The church also publishes the Seed of Destiny devotional.",[["Church site","https://dunamisgospel.org/about-us/"]]],
+"D.K. Olukoya":["Dr. · Mountain of Fire and Miracles Ministries (MFM), Nigeria","He is a Nigerian pastor, scientist, and professor, and the founder and General Overseer of Mountain of Fire and Miracles Ministries. MFM began as a prayer meeting in his living room in 1989, in Yaba, Lagos. Its international headquarters is on a large site near the University of Lagos, and it now has branches in over 120 countries. The ministry is known for its emphasis on prayer, deliverance, and spiritual warfare, and he has written many books.",[["Ministry site","https://www.mountainoffire.org"]]],
+"Reinhard Bonnke":["The late Evangelist · Christ for all Nations (CfaN), Germany and Africa","He was a German evangelist known for his Great Gospel Crusades across Africa. He gave his life to Christ at the age of nine and began working as an evangelist and missionary in Africa in 1967. In 1974 he founded Christ for all Nations, with the goal of reaching Africa with the gospel. The ministry reports that more than 79 million people made decisions for Christ through his work. He passed away on December 7, 2019, and Christ for all Nations is now led by Daniel Kolenda.",[["CfaN: his life","https://cfan.org.uk/about/reinhard-bonnke"]]],
+"Myles Munroe":["The late Dr. · Bahamas Faith Ministries International (BFMI), Bahamas","He was the founder and president of Bahamas Faith Ministries International, a network of ministries headquartered in Nassau, Bahamas. After studying in the USA, he returned home and began the ministry in the early 1980s in a small rented building. It grew to include leadership training institutes, a missions agency, and a publishing company. He was known as a teacher of purpose, leadership, and the Kingdom of God, and wrote more than 20 books. He and his wife, Ruth, passed away in a plane crash on November 9, 2014.",[]],
+"Poju Oyemade":["Pastor · The Covenant Nation (Covenant Christian Centre), Lagos, Nigeria","He is the founder and Senior Pastor of The Covenant Nation, formerly Covenant Christian Centre, which he started in Lagos in 1994. He was called to ministry while he was a student at the University of Lagos. He is known for practical teaching that applies biblical principles to everyday life, family, business, and nation building. He also convenes The Platform, an annual national gathering, and his church runs Covenant Capital to support entrepreneurs.",[]]
+};
+function bioWrap(h,who){const b=BIO[who];if(!b)return h;const x=`<details class="bio"><summary>About ${who}</summary><p><b>${b[0]}</b></p><p>${b[1]}</p>${b[2].length?`<p>${b[2].map(l=>`<a href="${l[1]}" target="_blank" rel="noopener">${l[0]}</a>`).join(" · ")}</p>`:""}</details>`;return h.replace("</article>",()=>x+"</article>")}
+const card=(id,who,t,d)=>bioWrap(card0(id,who,t,d),who);
+const card0=(id,who,t,d)=>`<article class="card"><h3>${t}</h3><div class="who">${who}</div>${d?`<p>${d}</p>`:""}<a class="btn b2" href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener">Watch on YouTube</a><button class="shr" data-id="${id}">Share</button><button class="save" data-id="${id}">${LS.get("saved",[]).includes(id)?"Saved ✓":"Save for later"}</button></article>`;
+let shown=4;
+function salv(){$("salv").innerHTML=S.slice(0,shown).map(s=>card(s[0],s[1],s[2],s[3])).join("");$("smore").style.display=shown>=S.length?"none":"block"}
+$("smore").onclick=()=>{shown=S.length;salv()};salv();
+$("bk").innerHTML=B.map(b=>`<article class="card"><span class="tag">${b[2]}</span><h3>${b[0]}</h3><div class="who">${b[1]}</div><p>${b[3]}</p>${b[4]?`<a class="btn b2" href="${b[4]}" target="_blank" rel="noopener">View at Alpha’s shop</a>`:`<p style="font-size:14px">Official link coming soon</p>`}<button class="shr" data-b="${b[0]}">Share</button></article>`).join("");
+
+function grow(h){
+ const g=$("growbody"),m=h.match(/^grow-(s|t)(\d+)$/);
+ if(m&&m[1]=="s"&&ST[m[2]-1]){const s=+m[2];
+  g.innerHTML=`<a class="back" href="#grow">← All stages</a><h2>${ST[s-1][0]}</h2><p class="lead">${ST[s-1][1]}</p><div class="grid">`+T.map((t,i)=>t[1]==s?`<a class="stage" style="background:${ST[s-1][2]}" href="#grow-t${i}"><h3>${t[0]}</h3><p>${M.filter(x=>x[0]==i).length} messages</p></a>`:"").join("")+"</div>";
+ }else if(m&&m[1]=="t"&&T[m[2]]){const i=+m[2],s=T[i][1];
+  g.innerHTML=`<a class="back" href="#grow-s${s}">← ${ST[s-1][0]}</a><h2>${T[i][0]}</h2><p class="lead">Each message opens on YouTube.</p><div class="grid">`+M.filter(x=>x[0]==i).map(x=>card(x[1],x[2],x[3],"")).join("")+"</div>";
+ }else{
+  g.innerHTML=`<h2>Grow in faith</h2><p class="lead">Thirteen topics in three stages. Start at Stage 1 if you are new.</p><div class="grid">`+ST.map((s,i)=>`<a class="stage" style="background:${s[2]}" href="#grow-s${i+1}"><h3>${s[0]}</h3><p>${s[1]}</p></a>`).join("")+"</div>";
+ }
+}
+const ALL={};S.forEach(s=>ALL[s[0]]=[s[1],s[2],s[3]]);M.forEach(m=>ALL[m[1]]=[m[2],m[3],""]);
+const PROF=[["Exploring faith",0],["New believer",1],["Growing believer",2],["Maturing believer",3]];
+const PLAN=[["Day 1","John 1","Who Jesus is"],["Day 2","John 3","Born again"],["Day 3","John 4","Living water"],["Day 4","John 10","The Good Shepherd"],["Day 5","John 14","Peace and the Holy Spirit"],["Day 6","John 15","Remaining in Him"],["Day 7","John 20","The resurrection"]];
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function journey(){
+ const p=LS.get("profile",{name:"",level:0}),done=LS.get("plan",[]),notes=LS.get("notes",[]),saved=LS.get("saved",[]);
+ const rec=p.level==0?S.slice(0,3).map(s=>card(s[0],s[1],s[2],s[3])):M.filter(m=>T[m[0]][1]==p.level).slice(0,4).map(m=>card(m[1],m[2],m[3],""));
+ $("jbody").innerHTML=`<h2>My Journey${p.name?`, ${esc(p.name)}`:""}</h2><p class="lead">Your private space. Everything here is saved only on this device. No account is needed yet.</p>
+<div class="card"><h3>My profile</h3><label>Name or nickname<input id="jname" value="${esc(p.name)}" maxlength="30"></label><label>Where I am<select id="jlevel">${PROF.map(x=>`<option value="${x[1]}"${x[1]==p.level?" selected":""}>${x[0]}</option>`).join("")}</select></label></div>
+<div class="sec"><h2>Messages for you</h2><div class="grid">${rec.join("")}</div></div>
+<div class="sec"><h2>7-day Bible plan</h2><p class="lead">Read the Gospel of John in a week. Open each passage, then tick it when done (${done.length} of 7).</p><div class="grid">${PLAN.map((d,i)=>`<div class="card"><label><input type="checkbox" class="pday" data-i="${i}"${done.includes(i)?" checked":""}><b>${d[0]}: ${d[1]}</b></label><p>${d[2]} · <a href="https://www.biblegateway.com/passage/?search=${encodeURIComponent(d[1])}" target="_blank" rel="noopener">Read</a></p></div>`).join("")}</div></div>
+<div class="sec"><h2>My notebook</h2><textarea id="jnote" rows="4" placeholder="What is God showing you?"></textarea><button class="btn b3" id="nsave">Save note</button><div class="grid" style="margin-top:14px">${notes.map((n,i)=>`<article class="card"><p style="color:var(--ink)">${esc(n.x)}</p><p>${esc(n.d)}</p><button class="ndel" data-i="${i}">Delete</button></article>`).join("")}</div></div>
+<div class="sec"><h2>Saved messages</h2>${saved.filter(id=>ALL[id]).length?`<div class="grid">${saved.filter(id=>ALL[id]).map(id=>card(id,ALL[id][0],ALL[id][1],ALL[id][2])).join("")}</div>`:`<p class="lead">Tap Save for later on any message to keep it here.</p>`}</div>
+<div class="soon"><p>Sign-in, so your journey follows you to every device, is coming soon. Until then, your notes stay on this device only.</p><button class="btn b2" id="jclear">Erase my data from this device</button></div>`;
+}
+document.addEventListener("click",e=>{
+ const s=e.target.closest(".save");
+ if(s){const id=s.dataset.id;let a=LS.get("saved",[]);a=a.includes(id)?a.filter(x=>x!=id):[...a,id];LS.set("saved",a);if(location.hash=="#journey")journey();else s.textContent=a.includes(id)?"Saved ✓":"Save for later";return}
+ if(e.target.id=="nsave"){const v=$("jnote").value.trim();if(v){const n=LS.get("notes",[]);n.unshift({x:v,d:new Date().toLocaleDateString()});LS.set("notes",n);journey()}return}
+ const d=e.target.closest(".ndel");
+ if(d){const n=LS.get("notes",[]);n.splice(+d.dataset.i,1);LS.set("notes",n);journey();return}
+ if(e.target.id=="jclear"&&confirm("Erase your profile, notes, plan, and saved messages from this device?")){["profile","plan","notes","saved"].forEach(k=>{try{localStorage.removeItem("bwm-"+k)}catch(x){}});journey()}
+});
+document.addEventListener("change",e=>{
+ if(e.target.id=="jname"||e.target.id=="jlevel"){LS.set("profile",{name:$("jname").value.trim(),level:+$("jlevel").value});journey()}
+ if(e.target.classList.contains("pday")){const i=+e.target.dataset.i;let a=LS.get("plan",[]);a=e.target.checked?[...a,i]:a.filter(x=>x!=i);LS.set("plan",a);journey()}
+});
+const NB={jesus:[8],god:[8],lost:[9,10]};
+const NEW={
+jesus:["Who is Jesus Christ?","Jesus is the Son of God. He came to save us and to show us the Father’s love. These messages explain who He is and why He came.",["6qezzu9owjs","4B0d8fLvcjM","MP2iRxXdA48"]],
+christ:["Giving your life to Christ","This is the most important decision of your life, and it begins with a simple prayer said from the heart.",[]],
+god:["Questions about God","Honest questions are welcome here. These messages speak about who God is and what He wants for you.",["4B0d8fLvcjM","q5Aa_maPQFA","2IYmodFKDaM"]],
+lost:["When you feel empty, worried, or lost","You are not alone, and it is okay to feel this way. These messages speak hope into hard places.",["OCdKCmdjYsY","4B0d8fLvcjM","2IYmodFKDaM"]]};
+function newpage(h){
+ const k=h.split("-")[1],n=NEW[k],b=$("nbody");
+ if(!n){b.innerHTML=`<h2>Welcome</h2><p class="lead">What are you looking for today?</p><div class="grid">`+[["I’d love to know who Jesus Christ is","#new-jesus","#FFE3CC"],["I want to give my life to Christ","#new-christ","#D9F4EE"],["I have questions about God","#new-god","#FFF3D6"],["I feel empty, worried, or lost","#new-lost","#E8F1FF"],["I’m just looking around","#start","#FFE3CC"]].map(o=>`<a class="stage" style="background:${o[2]}" href="${o[1]}"><h3>${o[0]}</h3></a>`).join("")+"</div>";return}
+ b.innerHTML=`<a class="back" href="#new">← Back</a><h2>${n[0]}</h2><p class="lead">${n[1]}</p>`+(k=="lost"?`<a class="btn b3" href="#mentor" style="margin-bottom:18px">Talk to someone now</a>`:"")+(k=="christ"?`<div class="pray" style="margin-top:0"><h3>A prayer you can pray</h3><p>“Lord Jesus, I believe You died for me and rose again. I turn from my sins and I receive You as my Lord and Savior. Make me new. Thank You for saving me. Amen.”</p><a class="btn b1" href="#mentor">I prayed this prayer</a></div>`:"")+(n[2].length?`<div class="grid">${n[2].map(id=>card(id,ALL[id][0],ALL[id][1],ALL[id][2])).join("")}</div>`:"")+(k=="lost"?`<div class="soon" style="margin-top:18px"><p style="margin:0">If you are in danger or thinking of harming yourself, please contact your local emergency number or a crisis line right now.</p></div>`:"")+`${(NB[k]||[]).length?`<div class="sec"><h2>Books to read</h2><div class="grid">${NB[k].map(i=>`<article class="card"><span class="tag">${B[i][2]}</span><h3>${B[i][0]}</h3><div class="who">${B[i][1]}</div><p>${B[i][3]}</p>${B[i][4]?`<a class="btn b2" href="${B[i][4]}" target="_blank" rel="noopener">View at Alpha’s shop</a>`:`<p style="font-size:14px">Official link coming soon</p>`}</article>`).join("")}</div></div>`:""}<div class="soon" style="margin-top:22px"><p style="margin:0 0 10px"><b>Want to talk this over with someone?</b> A real person is ready to listen.</p><a class="btn b3" href="#mentor">Talk to a mentor</a></div><div class="btns2"><a class="btn b2" href="#start">See all messages</a></div>`;
+}
+let tx=0,ty=0;
+document.addEventListener("touchstart",e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+document.addEventListener("touchend",e=>{const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;if(Math.abs(dx)<80||Math.abs(dy)>50||$("menu").classList.contains("open"))return;const h=location.hash.slice(1)||"home";if(h.includes("-")){if(dx>0)history.back();return}const i=PAGES.findIndex(x=>x[0]==h);if(i<0)return;const n=dx<0?i+1:i-1;if(n>=0&&n<PAGES.length)location.hash=PAGES[n][0]},{passive:true});
+function goBack(){const h=location.hash.slice(1)||"home",m=h.match(/^grow-t(\d+)$/);location.hash=m?"grow-s"+T[+m[1]][1]:h.includes("-")?h.split("-")[0]:"home"}
+$("bkb").onclick=goBack;
+const SITE=location.href.split("#")[0];
+const shEl=document.createElement("div");shEl.id="sh";shEl.hidden=true;document.body.appendChild(shEl);
+function showShare(t,u){const x=encodeURIComponent(t+"\n"+u);shEl.innerHTML=`<div class="shb" role="dialog" aria-label="Share"><h3>Share</h3><a class="btn b3" href="https://wa.me/?text=${x}" target="_blank" rel="noopener">WhatsApp</a><a class="btn b2" href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(u)}" target="_blank" rel="noopener">Facebook</a><button class="btn b1" id="shcopy">Copy link</button><p id="shmsg"></p><button class="shx" id="shclose">Close</button></div>`;shEl.dataset.u=u;shEl.hidden=false}
+async function doShare(t,u){if(navigator.share){try{await navigator.share({title:"Branch Web Ministry",text:t,url:u});return}catch(e){if(e&&e.name=="AbortError")return}}showShare(t,u)}
+document.addEventListener("click",e=>{
+ const s=e.target.closest(".shr");
+ if(s){let t,u;if(s.dataset.id){const m=ALL[s.dataset.id];t=m[1]+" ("+m[0]+"), shared from Branch Web Ministry";u="https://www.youtube.com/watch?v="+s.dataset.id}else{t=s.dataset.b+": found on Branch Web Ministry";u=SITE+"#books"}doShare(t,u);return}
+ if(e.target.id=="shsite"){doShare("Branch Web Ministry: questions about God are welcome here",SITE);return}
+ if(e.target.id=="shclose"||e.target===shEl){shEl.hidden=true;return}
+ if(e.target.id=="shcopy"){const u=shEl.dataset.u;(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>{$("shmsg").textContent="Link copied"},()=>{$("shmsg").textContent="Press and hold to copy: "+u})}
+});
+function doSearch(){
+ const v=$("q").value.trim().toLowerCase(),r=$("qres");
+ if(v.length<2){r.innerHTML=`<p class="lead">Type at least two letters.</p>`;return}
+ const out=Object.entries(ALL).filter(([id,m])=>(m[0]+" "+m[1]+" "+m[2]).toLowerCase().includes(v)).map(([id,m])=>card(id,m[0],m[1],m[2]));
+ const bk=B.filter(b=>(b[0]+" "+b[1]+" "+b[3]).toLowerCase().includes(v)).map(b=>`<a class="stage" style="background:#D9F4EE" href="#books"><h3>${b[0]}</h3><p>Book by ${b[1]}</p></a>`);
+ const qs=[...document.querySelectorAll(".qa summary")].filter(s=>(s.textContent+" "+s.nextElementSibling.textContent).toLowerCase().includes(v)).map(s=>`<a class="stage" style="background:#FFF3D6" href="#qa"><h3>${s.textContent}</h3><p>Open in Questions</p></a>`);
+ r.innerHTML=(out.length?`<h3>Messages</h3><div class="grid">${out.join("")}</div>`:"")+(bk.length?`<h3 style="margin-top:22px">Books</h3><div class="grid">${bk.join("")}</div>`:"")+(qs.length?`<h3 style="margin-top:22px">Questions</h3><div class="grid">${qs.join("")}</div>`:"")||`<p class="lead">Nothing found. Try another word, or <a href="#mentor">ask a mentor</a>.</p>`;
+}
+$("q").addEventListener("input",doSearch);
+const AH=[];
+function askBubble(t,me){const d=document.createElement("div");d.className="ab "+(me?"me":"ai");d.textContent=t;$("alog").appendChild(d);d.scrollIntoView({block:"end"});return d}
+async function askSend(q){
+ q=(q||$("ain").value).trim();if(!q)return;$("ain").value="";askBubble(q,1);
+ const w=askBubble("\u2026",0);$("asend").disabled=true;
+ try{const r=await fetch("/api/seeker",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:q,history:AH.slice(-6)})});
+  const d=await r.json();w.textContent=d.reply||"Sorry, something went wrong. A mentor can help.";
+  AH.push({role:"user",text:q},{role:"model",text:d.reply||""});
+  if(d.recommended&&/^https:\/\//.test(d.recommended.link||"")){const a=document.createElement("a");a.className="btn b2";a.href=d.recommended.link;a.target="_blank";a.rel="noopener";a.textContent=d.recommended.title;$("alog").appendChild(a)}
+  if(d.handoff&&d.handoff.needed){const x=document.createElement("div");x.className="soon";x.innerHTML=(d.handoff.reason=="crisis"?"<p><b>If you are in danger or thinking of harming yourself, please contact your local emergency number or a crisis line right now.</b></p>":"")+"<p>A real mentor would love to talk with you.</p><a class='btn b3' href='#mentor'>Talk to a mentor</a>";$("alog").appendChild(x);x.scrollIntoView({block:"end"})}
+ }catch(e){w.textContent="I cannot reach the assistant right now. You can talk to a mentor instead."}
+ $("asend").disabled=false}
+$("asend").onclick=()=>askSend();$("ain").addEventListener("keydown",e=>{if(e.key=="Enter")askSend()});
+document.querySelectorAll(".achip").forEach(b=>b.onclick=()=>askSend(b.textContent));
+const menu=$("menu"),mb=$("mb");
+function setMenu(o){menu.classList.toggle("open",o);mb.setAttribute("aria-expanded",o);mb.setAttribute("aria-label",o?"Close menu":"Open menu");document.body.style.overflow=o?"hidden":""}
+mb.onclick=()=>setMenu(!menu.classList.contains("open"));
+document.addEventListener("keydown",e=>{if(e.key=="Escape")setMenu(false)});
+function route(){
+ const h=location.hash.slice(1)||"home",p=h.split("-")[0],id=PAGES.some(x=>x[0]==p)||["new","privacy","guidelines","search"].includes(p)?p:"home";
+ document.querySelectorAll(".page").forEach(e=>e.classList.toggle("on",e.id=="p-"+id));
+ if(id=="grow")grow(h);
+ if(id=="journey")journey();
+ if(id=="new")newpage(h);
+ if(id=="search")setTimeout(()=>$("q").focus(),60);
+ menu.innerHTML=`<a class="btn b1" href="#new">I’m new here</a><a class="btn b3" href="#grow">I’m a believer</a>`+PAGES.map(x=>`<a href="#${x[0]}"${x[0]==id?' aria-current="page"':""}>${x[1]}</a>`).join("");
+ setMenu(false);$("bkb").hidden=(h=="home");$("dnav").innerHTML=PAGES.map(x=>`<a href="#${x[0]}"${x[0]==id?' aria-current="page"':""}>${x[1]}</a>`).join("");scrollTo(0,0);const hd=document.querySelector(".page.on h2,.page.on h1");if(hd){hd.setAttribute("tabindex","-1");hd.focus({preventScroll:true})}
+}
+menu.addEventListener("click",e=>{if(e.target.closest("a"))setMenu(false)});
+addEventListener("hashchange",route);route();
+</script>
+</body>
+</html>
